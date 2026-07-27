@@ -60,6 +60,30 @@ downsampled scratch copy for a fast, responsive preview.
 - The calibrated target view and its flat(s) already open — R/G/B flats for
   a color target, or an L (luminance) flat for a mono target.
 
+## Installation
+
+### Via PixInsight's update repository system
+
+1. In PixInsight, open **Resources > Updates > Manage Repositories**.
+2. Add this repository URL:
+   ```
+   https://raw.githubusercontent.com/mcgillca/FlatVignettingTuner/main/updates/
+   ```
+3. Run **Resources > Updates > Check for Updates** and install the
+   FlatVignettingTuner package. This installs both the script (under
+   `Script > FlatCorrection > Flat Vignetting Tuner`) and its reference
+   documentation (reachable from the script dialog's **Browse
+   Documentation** button).
+
+This repository is currently unsigned — PixInsight may show an
+unverified/untrusted warning when you add it.
+
+### Manual install
+
+Download `FlatVignettingTuner.js` and `PreviewControl.jsh` and place them
+together in a scripts folder (e.g. via **Script > Feature Scripts**, or
+`Script Editor > File > Open` to run directly with F9).
+
 ## Usage
 
 ### Basic workflow

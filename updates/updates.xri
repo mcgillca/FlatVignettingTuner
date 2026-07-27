@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xri version="1.0">
+   <description>
+      <p>
+         Repository for the FlatVignettingTuner PixInsight script by Colin McGill.
+      </p>
+   </description>
+   <platform os="all" arch="noarch" version="1.9.4:1.9.10">
+      <package fileName="flatvignettingtuner-20260727.zip" sha1="4e21322c5754f7442d51f3c955be9b0fd03c8b51" type="script" releaseDate="20260727">
+         <title>
+            FlatVignettingTuner
+         </title>
+         <description>
+            <p>
+               Interactively re-tune the strength of an existing per-channel flat correction (RGB or luminance) on a calibrated view, with a live embedded preview and an optional radial vignette mask.
+            </p>
+         </description>
+      </package>
+   </platform>
+</xri>

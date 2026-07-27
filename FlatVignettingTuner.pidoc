@@ -51,6 +51,14 @@
    pickers and offset sliders; selecting a mono view enables the \c{L}
    flat picker and offset slider instead---whichever set applies is
    chosen automatically from the selected view's color mode.
+
+   An optional radial vignette mask blends the fully-corrected result
+   with the original toward the image edges, full correction at the
+   centre---for when a single offset over- or under-corrects the
+   corners relative to the centre. This uses PixInsight's own window
+   mask mechanism (a weighted average of old and new pixel values for
+   any process run against a masked, mask-enabled view), not a change
+   to the correction formula itself.
 }
 
 \introduction {
@@ -84,6 +92,10 @@
            or \c{_Lum} after a separator---e.g. \c{MasterFlat_R},
            \c{MasterFlat_Lum}). }
          { Drag the offset slider(s) and watch the live preview update. }
+         { Optionally enable \s{Radial vignette mask} and adjust
+           \s{Mask radius} if the correction looks right at the centre
+           but over- or under-corrects the corners---the dashed circle
+           on the preview marks the mask's radius. }
          { Optionally check \s{Boosted stretch} to exaggerate faint
            gradients, \s{Show original} to compare against the
            uncorrected view, or pick a single \s{Preview channel}
@@ -126,6 +138,23 @@
    A small value, in the range \[-0.1, 0.1\] with three-decimal precision,
    added to the corresponding channel's flat before re-dividing. Zero
    leaves that channel unchanged.
+}
+
+\parameter { Radial vignette mask } {
+   Blends the fully-corrected result with the original, uncorrected
+   pixels using a centred Gaussian mask---full correction at the image
+   centre, fading toward the original toward the edges. Uses
+   PixInsight's own mask mechanism (a weighted average of old and new
+   pixel values), not a change to the correction formula itself.
+}
+
+\parameter { Mask radius } {
+   The radial vignette mask's Gaussian falloff radius, as a fraction
+   \[0.2, 3.0\] of the image's centre-to-corner distance. Smaller values
+   confine the correction more tightly to the centre; larger values
+   taper more gently and reach further toward the edges. The dashed
+   circle on the preview marks this radius, where the blend is about
+   61% corrected.
 }
 
 \parameter { Live update while dragging } {

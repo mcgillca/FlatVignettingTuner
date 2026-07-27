@@ -31,7 +31,15 @@
 // Apr 2026 — Eric Gagne hit the identical symptom, browseScriptDocumentation
 // returning false with the file present, fixed by restructuring so the
 // script's own install path matched its registered id).
-#feature-id    FlatVignettingTuner : FlatCorrection > Flat Vignetting Tuner
+// Adding the id prefix alone wasn't enough (still failed live-tested via
+// an installed update-repository package) — the menu display name
+// ("Flat Vignetting Tuner") also had spaces in it, and every one of the 15
+// bundled scripts that successfully call browseScriptDocumentation has
+// zero spaces anywhere in their entire #feature-id line, not just before
+// the colon. Not yet confirmed which specifically was the fix (id prefix,
+// no spaces, or both together) — applied both, pending the user's next
+// live test.
+#feature-id    FlatVignettingTuner : FlatCorrection > FlatVignettingTuner
 
 #feature-info  Retune the strength of an existing per-channel flat \
                correction by adding a small offset to each channel's flat \

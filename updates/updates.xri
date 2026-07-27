@@ -6,16 +6,17 @@
       </p>
    </description>
    <platform os="all" arch="noarch" version="1.9.4:1.9.10">
-      <package fileName="flatvignettingtuner-20260727b.zip" sha1="ebdc126f83f9dd30712eb01fbc7454424763a8fe" type="script" releaseDate="20260727">
+      <package fileName="flatvignettingtuner-20260727c.zip" sha1="3cd57298c05528cf901b999dbf293999d03da88f" type="script" releaseDate="20260727">
          <title>
             FlatVignettingTuner
          </title>
          <description>
             <p>
-               Fixed the Browse Documentation button: the script's #feature-id
-               was missing its explicit id prefix, which
-               Dialog.browseScriptDocumentation() needs to find the
-               installed documentation.
+               Browse Documentation fix, take 2: removed the spaces from
+               the #feature-id line's menu display name. Every bundled
+               PixInsight script that successfully calls
+               Dialog.browseScriptDocumentation() has zero spaces anywhere
+               in its #feature-id line.
             </p>
             <p>
                Interactively re-tune the strength of an existing per-channel flat correction (RGB or luminance) on a calibrated view, with a live embedded preview and an optional radial vignette mask.

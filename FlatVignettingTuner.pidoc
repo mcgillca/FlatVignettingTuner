@@ -1,0 +1,155 @@
+% FlatVignettingTuner.pidoc
+%
+% PIDoc source for the FlatVignettingTuner script's reference documentation.
+% Compile with PixInsight's Documentation Compiler script
+% (Script > Utilities > Documentation Compiler, or run
+% src/scripts/PIDocCompiler/pidoc.js) to generate the HTML page wired up to
+% this script's "Browse Documentation" icon (:/process-interface/browse-
+% documentation.png).
+%
+% Written against the official PIDoc language reference:
+% https://pixinsight.com/doc/docs/PIDocReference/PIDocReference.html
+
+\documentclass PIScriptDoc
+
+\script FlatVignettingTuner
+
+\brief {
+   Interactively re-tune the strength of an existing per-channel flat
+   correction (RGB or luminance) on a calibrated view, without redoing
+   calibration from raw frames.
+}
+
+\keywords {
+   flat field, vignetting, flat correction, calibration, luminance, RGB,
+   PixelMath
+}
+
+\author { Colin McGill }
+
+\copyright { Copyright &copy; 2026 Colin McGill }
+
+\description {
+   FlatVignettingTuner lets you retroactively dial an already-applied
+   per-channel flat-field correction weaker or stronger, without going
+   back to the original raw frames and recalibrating.
+
+   For each channel, the tool computes:
+
+   \center { \e { result = original &times; flat / (flat + offset) } }
+
+   where \e {flat} is the \e {same, normalized} flat frame used during the
+   view's original calibration. If that holds, this is algebraically
+   equivalent to having divided by \e {(flat + offset)} instead of
+   \e {flat} in the first place---i.e. it lets you tune the strength of
+   the correction after the fact. An offset of \c{0} leaves the channel
+   unchanged; a small positive or negative offset weakens or strengthens
+   the residual vignetting correction respectively.
+
+   The tool works on either a color (RGB) or a mono (luminance) target
+   view. Selecting a color view enables the \c{R}, \c{G}, \c{B} flat
+   pickers and offset sliders; selecting a mono view enables the \c{L}
+   flat picker and offset slider instead---whichever set applies is
+   chosen automatically from the selected view's color mode.
+}
+
+\introduction {
+   A correctly-calibrated flat should leave a science frame with a flat
+   background. A flat that over- or under-corrects
+   typically leaves a residual radial pattern instead.
+   FlatVignettingTuner does not attempt to detect this automatically;
+   rather, it gives you a live, stretched preview so you can judge the
+   residual pattern by eye while sliding each channel's offset, and only
+   commits the change to the real view once you're satisfied.
+
+   All correction and preview computation is driven by \c{PixelMath}
+   (per channel: \c{$T*flat/(flat+offset)}) and, for the preview only, a
+   \c{HistogramTransformation} bake of a standard unlinked auto-stretch---
+   the same median/MAD/MTF computation behind PixInsight's own Screen
+   Transfer Function auto-stretch button. The real target view is only
+   ever touched by the \s{Apply to Target View} action; everything else
+   runs against a downsampled scratch copy for a fast, responsive preview.
+}
+
+\usage {
+   \subsection { Basic workflow } {
+      \list {
+         { Open the calibrated target view (RGB or mono) and its
+           per-channel flat(s) in PixInsight, then run the script. }
+         { Select the \s{Target view}. The R/G/B or L flat controls
+           enable automatically depending on whether it's color or mono. }
+         { Select each flat manually, or click \s{Auto-detect Flats} to
+           find them by naming convention (views containing "flat",
+           case-insensitively, ending in \c{_R}, \c{_G}, \c{_B}, \c{_L}
+           or \c{_Lum} after a separator---e.g. \c{MasterFlat_R},
+           \c{MasterFlat_Lum}). }
+         { Drag the offset slider(s) and watch the live preview update. }
+         { Optionally check \s{Boosted stretch} to exaggerate faint
+           gradients, \s{Show original} to compare against the
+           uncorrected view, or pick a single \s{Preview channel}
+           (color targets only) to inspect one channel in isolation. }
+         { Click \s{Apply to Target View} (the green checkmark icon) to
+           commit the current offsets to the real view. This runs as a
+           normal process on that view, so it can be undone with Ctrl+Z
+           like any other operation. }
+      }
+   }
+
+   \subsection { New Instance } {
+      Drag the blue triangle icon to the workspace or an icon area to
+      save the current offsets and checkbox states as a reusable
+      instance. Re-running that instance restores those values (view
+      selections are not saved, since they are session-specific).
+   }
+}
+
+\parameter { Target view } {
+   The calibrated view to correct---either a color (RGB) or mono
+   (luminance) image.
+}
+
+\parameter { R / G / B flat } {
+   The same, normalized red/green/blue flat views used in the target
+   view's original calibration. Only enabled when the target view is
+   color. Each must be a mono image with the same pixel dimensions as
+   the target view.
+}
+
+\parameter { L flat } {
+   The same, normalized luminance flat view used in the target view's
+   original calibration. Only enabled when the target view is mono.
+   Must be a mono image with the same pixel dimensions as the target
+   view.
+}
+
+\parameter { R / G / B / L offset } {
+   A small value, in the range \[-0.1, 0.1\] with three-decimal precision,
+   added to the corresponding channel's flat before re-dividing. Zero
+   leaves that channel unchanged.
+}
+
+\parameter { Live update while dragging } {
+   When checked, the preview recomputes automatically (at most twice a
+   second) while a slider is being dragged. When unchecked, use the
+   \s{Update Preview} button instead.
+}
+
+\parameter { Boosted stretch } {
+   Applies a stronger auto-stretch to the preview (a higher target
+   background level than the normal stretch) to make faint residual
+   gradients easier to see. Does not affect the actual correction.
+}
+
+\parameter { Show original } {
+   Displays the unmodified target view, stretched the same way, instead
+   of the corrected result---for a quick before/after comparison. The
+   offset sliders have no effect while this is checked.
+}
+
+\parameter { Preview channel } {
+   For a color target view only: shows a single R, G or B channel of the
+   corrected/original result instead of the full color composite, to
+   inspect one channel's correction in isolation.
+}
+
+\make

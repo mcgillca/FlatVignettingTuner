@@ -1,0 +1,6 @@
+.DS_Store
+
+# Compiled output from PixInsight's Documentation Compiler — regenerate
+# from FlatVignettingTuner.pidoc via Script > Utilities > Documentation
+# Compiler, rather than committing the generated HTML/CSS/JS tree.
+PiDoc/

@@ -36,9 +36,8 @@
 // ("Flat Vignetting Tuner") also had spaces in it, and every one of the 15
 // bundled scripts that successfully call browseScriptDocumentation has
 // zero spaces anywhere in their entire #feature-id line, not just before
-// the colon. Not yet confirmed which specifically was the fix (id prefix,
-// no spaces, or both together) — applied both, pending the user's next
-// live test.
+// the colon. Removing the spaces fixed it — confirmed working by the user
+// after a fresh install + PixInsight restart.
 #feature-id    FlatVignettingTuner : FlatCorrection > FlatVignettingTuner
 
 #feature-info  Retune the strength of an existing per-channel flat \

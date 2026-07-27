@@ -20,7 +20,18 @@
 // all with matching pixel dimensions — R/G/B flats for a color target,
 // or an L flat for a mono target.
 
-#feature-id    FlatCorrection > Flat Vignetting Tuner
+// The explicit "FlatVignettingTuner :" id prefix (not just the bare menu
+// path) is required for Dialog.browseScriptDocumentation("FlatVignettingTuner")
+// to find doc/scripts/FlatVignettingTuner/FlatVignettingTuner.html — every
+// bundled PixInsight script that calls browseScriptDocumentation uses this
+// explicit-id form, with the id matching its browseScriptDocumentation
+// argument exactly; without it, the call returns false even when the doc
+// file is correctly installed on disk (confirmed independently on the
+// PixInsight development forum, "New script - adding documentation",
+// Apr 2026 — Eric Gagne hit the identical symptom, browseScriptDocumentation
+// returning false with the file present, fixed by restructuring so the
+// script's own install path matched its registered id).
+#feature-id    FlatVignettingTuner : FlatCorrection > Flat Vignetting Tuner
 
 #feature-info  Retune the strength of an existing per-channel flat \
                correction by adding a small offset to each channel's flat \

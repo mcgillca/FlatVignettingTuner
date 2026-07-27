@@ -752,20 +752,48 @@ constructor() {
       dialog.done(0);
    };
 
+   // Opens doc/scripts/FlatVignettingTuner/FlatVignettingTuner.html (built
+   // from FlatVignettingTuner.pidoc via PixInsight's Documentation
+   // Compiler) — Dialog.browseScriptDocumentation(scriptId) looks it up by
+   // the \script id from the .pidoc source, which must match this string
+   // exactly. Right-aligned after the stretch, matching the convention in
+   // several of PixInsight's own bundled scripts (NBColourMapper.js,
+   // AperturePhotometry.js, CombineImages.js, etc.) of putting the
+   // documentation button on the opposite side from New Instance/Apply/
+   // Close. The return-value check + fallback MessageBox (rather than a
+   // bare call) matches the pattern used by ViewIdReplace.js/MureDenoise.js
+   // for scripts whose documentation is an optional, separately-installed
+   // package — exactly the case here, since the compiled doc ships in its
+   // own update-repository package, not bundled with the script itself.
+   this.browseDocumentationButton = new ToolButton(this);
+   this.browseDocumentationButton.icon = this.scaledResource(":/process-interface/browse-documentation.png");
+   this.browseDocumentationButton.setScaledFixedSize(24, 24);
+   this.browseDocumentationButton.toolTip = "Browse Documentation";
+   this.browseDocumentationButton.onClick = function() {
+      if (!Dialog.browseScriptDocumentation("FlatVignettingTuner")) {
+         (new MessageBox(
+            "<p>Documentation has not been installed.</p>",
+            "Flat Vignetting Tuner", StdIcon_Warning, StdButton_Ok
+         )).execute();
+      }
+   };
+
    this.topButtonsSizer = new HorizontalSizer;
    this.topButtonsSizer.spacing = 6;
    this.topButtonsSizer.add(this.updateButton);
    this.topButtonsSizer.add(this.resetButton);
    this.topButtonsSizer.addStretch();
 
-   // Bottom bar: New Instance / Apply / Close, icon-only, left-aligned —
-   // mirrors the standard PixInsight process-dialog convention.
+   // Bottom bar: New Instance / Apply / Close, icon-only, left-aligned,
+   // Browse Documentation right-aligned — mirrors the standard PixInsight
+   // process-dialog convention.
    this.bottomButtonsSizer = new HorizontalSizer;
    this.bottomButtonsSizer.spacing = 6;
    this.bottomButtonsSizer.add(this.newInstanceButton);
    this.bottomButtonsSizer.add(this.applyButton);
    this.bottomButtonsSizer.add(this.closeButton);
    this.bottomButtonsSizer.addStretch();
+   this.bottomButtonsSizer.add(this.browseDocumentationButton);
 
    // ── Preview panel (embedded, right-hand side) ──
    this.previewControl = new PreviewControl(this);

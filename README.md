@@ -140,3 +140,15 @@ are session-specific).
   Documentation Compiler (`Script > Utilities > Documentation Compiler`) to
   generate the HTML page wired up to the script's "Browse Documentation"
   icon.
+- `updates/` — the PixInsight update-repository package (see Installation
+  above).
+
+## PJSR development notes
+
+If you're writing your own PixInsight script against the newer V8-based
+runtime, [`PJSR_NOTES.md`](PJSR_NOTES.md) collects a number of
+engine-migration gotchas, PixelMath/masking/preview patterns, and the
+(quite obscure) `#feature-id` requirements for a working "Browse
+Documentation" button and update-repository package — most of it
+reverse-engineered against PixInsight's own bundled scripts rather than
+documented anywhere.
